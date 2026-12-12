@@ -73,6 +73,8 @@ try {
   for (let i=0; i<4; i++) await page.locator('[data-remove-compare]').first().click();
   await page.locator('.catalogue-table [data-detail]').first().click();
   assert.ok(await page.locator('#detailDialog').isVisible());
+  assert.ok(await page.locator('#detailDialog .full-fiche dl').isVisible());
+  assert.equal(await page.locator('#detailDialog .full-fiche dt').count(),4);
   await page.locator('#detailDialog [data-fav]').click();
   assert.equal(await page.locator('#detailDialog [data-fav]').getAttribute('aria-pressed'), 'true');
   await page.locator('#detailDialog [data-close-dialog]').click();
@@ -100,6 +102,10 @@ try {
   await page.locator('.catalogue-table tbody tr').first().waitFor();
   await page.locator('#viewCards').click();
   assert.equal(await page.locator('#gridContainer .card').count(), 12);
+  await page.locator('#gridContainer [data-detail]').first().click();
+  assert.ok(await page.locator('#detailDialog .full-fiche').isVisible());
+  await page.keyboard.press('Escape');
+  await page.waitForFunction(() => document.querySelector('#gridContainer [data-detail]') === document.activeElement);
   await page.locator('#themeToggle').click();
   assert.equal(await page.locator('body').evaluate(el => el.classList.contains('light')), false);
   const dark = await page.locator('#gridContainer .card').first().evaluate(el => {

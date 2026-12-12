@@ -7,8 +7,11 @@ export function getLogoUrl(name: string): string {
   return `https://cdn.jsdelivr.net/gh/walkxcode/dashboard-icons/png/${slug}.png`;
 }
 
+// Direct destinations verified on DistroSea on 2026-12-12; otherwise its public catalogue.
+const verifiedDistroSea: Record<string, string> = { Ubuntu: "ubuntu", Debian: "debian", "Linux Mint": "linuxmint", Fedora: "fedora", "Arch Linux": "archlinux", Bazzite: "bazzite" };
 export function distroSeaUrl(name: string): string {
-  return `https://distrosea.com/?q=${encodeURIComponent(name)}`;
+  const slug = verifiedDistroSea[name];
+  return slug ? "https://distrosea.com/select/" + slug + "/" : "https://distrosea.com/";
 }
 
 export function getFallbackColor(str: string): string {
@@ -26,7 +29,7 @@ export function classifyFamily(base: string, name = ""): Family {
   if (b.includes("debian") || b.includes("ubuntu") || b.includes("mint")) return "Debian";
   if (b.includes("arch") || b.includes("manjaro")) return "Arch";
   if (b.includes("rhel") || b.includes("centos") || b.includes("fedora") || b.includes("mandriva") || b.includes("rpm") || b.includes("suse")) return "RPM";
-  if (b.includes("bsd") || b.includes("solaris")) return "BSD";
+  if (b.includes("bsd")) return "BSD";
   return "Indep";
 }
 
@@ -130,7 +133,7 @@ export function enrichData(rawData: RawDistro[]): EnrichedDistro[] {
       fallbackColor: getFallbackColor(d.distro),
       initials: String(d.distro || "??").substring(0, 2).toUpperCase(),
       logoUrl: getLogoUrl(d.distro),
-      distroSeaUrl: distroSeaUrl(d.distro),
+      distroSeaUrl: d.maintenanceStatus || ["ThinLinc", "Buildroot"].includes(d.distro) ? "" : distroSeaUrl(d.distro),
       downloadLink: downloadMap[d.distro] || "",
       fiche: generateFiche(d, family, level, distroStrengths, distroWeakness)
     };

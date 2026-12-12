@@ -1,10 +1,11 @@
 import type { EnrichedDistro, AppState } from "../types/index.ts";
-import { fuzzyScore } from "../utils/helpers.ts";
+import { fuzzyScore, normalizeSearch } from "../utils/helpers.ts";
 
 function computeHaystack(d: EnrichedDistro): string {
   return [
     d.distro, d.base, d.audience, d.points, d.usage,
-    d.family, d.level, ...(d.tags || []), ...(d.strengths || []), d.weakness, d.mode
+    d.family, d.level, ...(d.tags || []), ...(d.strengths || []), d.weakness, d.mode,
+    d.description, d.forWho, ...d.useCases, d.technical.packageManager, d.technical.releaseModel
   ].join(" ");
 }
 
@@ -26,7 +27,10 @@ export function getFilteredAndSortedData(distros: EnrichedDistro[], state: AppSt
   let list = distros
     .map(d => {
       const hay = computeHaystack(d);
-      const score = fuzzyScore(hay, q);
+      const match = fuzzyScore(hay, q);
+      const name = normalizeSearch(d.distro);
+      const term = normalizeSearch(q);
+      const score = match && q ? match + (name === term ? 1000 : name.startsWith(term) ? 200 : fuzzyScore(name, q) ? 80 : 0) : match;
       return { d, score };
     })
     .filter(({ d, score }) => {

@@ -39,3 +39,9 @@ test("l'échappement neutralise le HTML", () => {
 test("les doublons sont éliminés par nom", () => {
   assert.equal(enrichData([raw[0], raw[0]]).length, 1);
 });
+
+test("search does not assemble unrelated letters across words", () => {
+  assert.equal(fuzzyScore("alpha bravo charlie delta", "abcd"),0);
+  assert.ok(fuzzyScore("Ubuntu Linux", "ubntu")>0);
+  assert.ok(fuzzyScore("Linux Mint", "mint linux")>0);
+});

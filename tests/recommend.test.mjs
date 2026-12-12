@@ -20,3 +20,8 @@ test("le résultat est déterministe", () => {
   const p = {experience:"Expert",usage:"Serveur",priority:"current"};
   assert.deepEqual(rankDistros(data,p),rankDistros(data,p));
 });
+
+test("no unrelated system is recommended", () => {
+  assert.deepEqual(rankDistros(data,{experience:"Débutant",usage:"Gaming",priority:"stable"}),[]);
+  assert.deepEqual(rankDistros(data,{experience:"Débutant",usage:"Serveur",priority:"any"}),[]);
+});

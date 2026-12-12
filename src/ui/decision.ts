@@ -40,11 +40,12 @@ function showCompare(): void {
   if (distros.length < 2) return;
   const content = $("compareContent");
   if (!content) return;
-  content.innerHTML = `<div class="compare-scroll"><table class="compare-table">
+  content.innerHTML = `<div class="compare-scroll" tabindex="0" role="region" aria-label="Tableau comparatif, défilement horizontal"><table class="compare-table">
     <caption>Comparaison de ${distros.length} systèmes selon les informations disponibles</caption>
     <thead><tr><th scope="col">Critère</th>${distros.map(d => `<th scope="col">${escapeHtml(d.distro)}</th>`).join("")}</tr></thead>
     <tbody>
       ${row("Famille", distros, d => d.family)}
+      ${row("Maintenance", distros, d => d.maintenanceStatus === "discontinued" ? "Projet arrêté" : d.maintenanceStatus === "inactive" ? "Projet inactif" : "Non vérifiée")}
       ${row("Base", distros, d => d.technical.base || d.base)}
       ${row("Public", distros, d => d.audience)}
       ${row("Difficulté estimée", distros, d => d.level)}
