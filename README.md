@@ -102,7 +102,7 @@ Les familles, niveaux, tags et recommandations sont issus des données du catalo
 
 ## 🚀 Démarrage rapide
 
-**Prérequis :** Node.js compatible avec Vite 8 et npm.
+**Prérequis :** Node.js 22.13 ou supérieur compatible avec Vite 8 et npm (CI : Node 22).
 
 ```bash
 git clone https://github.com/neosoda/DistroSentinel.git
@@ -146,7 +146,7 @@ Accédez à **http://localhost:3000**.
 3. Configurez le **port interne 3000**.
 4. Associez votre domaine et lancez le déploiement.
 
-Nginx est déjà configuré pour servir l'application et gérer le fallback SPA ainsi que la compression Gzip.
+Nginx sert l'application, gère le fallback SPA et la compression Gzip. Configurez Coolify avec le port 3000 et une sonde HTTP `GET /healthz`. Voir [déploiement et rollback](docs/DEPLOYMENT.md).
 
 ---
 
@@ -233,6 +233,12 @@ Vous connaissez une distribution absente ou souhaitez corriger une fiche ?
 > Les boutons **Essayer** redirigent vers une recherche sur [DistroSea](https://distrosea.com/) : l'accès à une session dépend du catalogue et de la disponibilité de ce service tiers. Les liens de téléchargement pointent vers les ressources renseignées pour chaque fiche ; vérifiez toujours leur destination avant d'installer un système.
 
 ---
+
+## Documentation de référence
+
+- [Architecture](docs/ARCHITECTURE.md) · [Sécurité](docs/SECURITY.md) · [Déploiement](docs/DEPLOYMENT.md)
+- [Guide utilisateur](docs/USER-GUIDE.md) · [Spécifications et traçabilité](specs/SPECIFICATIONS.md)
+- [Qualification production](docs/PRODUCTION-READINESS.md) · [Changelog](CHANGELOG.md) · [Consignes agents](AGENTS.md)
 
 ## 🤝 Contribuer
 

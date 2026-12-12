@@ -1,0 +1,28 @@
+# Qualification production — 2026-12-12
+
+Verdict de départ déclaré: NO_GO, maturité 27,41 %, couverture 42,11 %, santé AT_RISK, 13 alertes Dependabot, Coolify running:unknown. Ne pas recalculer ces scores manuellement.
+
+Base observée: [59475af](https://github.com/neosoda/DistroSentinel/commit/59475af91532275f66ff428b0e767d20d0fac2f6). [CI initiale réussie](https://github.com/neosoda/DistroSentinel/actions/runs/45435606951), job quality, npm ci/check et smoke Chromium réussis. Une PR ouverte ([#2](https://github.com/neosoda/DistroSentinel/pull/2)), sans run associé à son SHA a340aa0 lors du contrôle; main non marqué protected. Rapport SentinelCommander intégral non accessible lors de cette session; les lignes ci-dessous sont une matrice de travail et non l'intégralité des critères moteur.
+
+| Domaine | État au 12/12 | Preuve / tâche |
+|---|---|---|
+| Architecture documentée | Proposé | docs/ARCHITECTURE.md, README |
+| Frontières | Partiel | composants identifiés; revue complète restante |
+| Spécifications | Proposé | specs/SPECIFICATIONS.md |
+| Dépendances | Proposé | package-lock; Vite/PostCSS/nanoid repris de #2; audit et liste réelle des alertes requis |
+| CI | Vérifié sur base uniquement | run 45435606951; vérifier le candidat |
+| Tests fonctionnels | Partiel | smoke et tests existants; exports et CSV ajoutés à vérifier |
+| Healthcheck | Proposé | Dockerfile et nginx.conf, test CI; Coolify à contrôler |
+| Déploiement / rollback | Non vérifié | docs/DEPLOYMENT.md, accès exploitation nécessaire |
+| Fraîcheur catalogue | Non vérifié | validation structurelle seule, sources/liens réels à revoir |
+| Sauvegarde serveur | Non applicable au code statique sans volume | Dockerfile; vérifier configuration réelle Coolify |
+| Secrets / permissions | Non vérifié | audit historique, accès et configuration à terminer |
+| Performances / accessibilité | Partiel | smoke responsive/clavier; mesures à effectuer |
+| DEV01 | Non qualifié | workflow actuel ubuntu-latest; ne pas basculer sans preuve d'isolation/compatibilité |
+
+## Backlog restant
+
+P0: obtenir les 13 avis et le rapport intégral; valider audit et CI du candidat, puis confirmer SHA déployé, logs et sonde Coolify. P0: relever les risques réels restants et ne fusionner qu'après gates verts.
+P1: vérifier fraîcheur du catalogue sur les sources officielles, tests des filtres/exports et persistance, comparaison limite, accessibilité et performance, audit secrets et image, procédure de rollback testée, verrouillage Playwright. P2: nettoyer branches/code mort après revue et qualifier DEV01 si utile.
+
+NO_GO conservé tant que les preuves manquantes ne sont pas obtenues. Ne pas déclarer une alerte résolue sur la seule présence d'une mise à jour.

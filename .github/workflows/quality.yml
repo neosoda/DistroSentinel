@@ -16,10 +16,27 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Audit production and build dependencies
+        run: npm audit --audit-level=high
       - run: npm run check
       - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
       - run: node scripts/ui-smoke.mjs
+      - name: Build and verify production container
+        run: |
+          docker build -t distrosentinel:ci .
+          docker run -d --name distro-ci -p 127.0.0.1:3000:3000 distrosentinel:ci
+          trap 'docker logs distro-ci; docker rm -f distro-ci' EXIT
+          for i in $(seq 1 40); do
+            if [ "$(docker inspect --format='{{.State.Health.Status}}' distro-ci)" = healthy ]; then break; fi
+            sleep 2
+          done
+          test "$(docker inspect --format='{{.State.Health.Status}}' distro-ci)" = healthy
+          curl -fsS http://127.0.0.1:3000/healthz -o /tmp/distro-health.html
+          curl -fsS http://127.0.0.1:3000/ -o /tmp/distro-index.html
+          cmp /tmp/distro-health.html /tmp/distro-index.html
+          test "$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/assets/missing-ci.js)" = 404
+          curl -fsSI http://127.0.0.1:3000/ | grep -qi '^content-security-policy:'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
