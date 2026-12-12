@@ -30,3 +30,7 @@ P0: obtenir les 13 avis et le rapport intégral; valider audit et CI du candidat
 P1: vérifier fraîcheur du catalogue sur les sources officielles, tests des filtres/exports et persistance, comparaison limite, accessibilité et performance, audit secrets et image, procédure de rollback testée, validation de la version Playwright verrouillée. P2: nettoyer branches/code mort après revue et qualifier DEV01 si utile.
 
 NO_GO conservé tant que les preuves manquantes ne sont pas obtenues. Ne pas déclarer une alerte résolue sur la seule présence d'une mise à jour.
+
+## Incrément 1 — fusion et preuves main
+
+PR #9 fusionnée au commit [fd86b90](https://github.com/neosoda/DistroSentinel/commit/fd86b90df7a6f97d8aa7215a33ec37658794a3af), CI [48973923618](https://github.com/neosoda/DistroSentinel/actions/runs/48973923618) intégralement verte, audit npm zéro vulnérabilité, 14 tests, smoke et conteneur validés. Ce résultat ne prouve ni le statut des alertes GitHub ni le déploiement de ce SHA. Voir [matrice détaillée des 42 critères](SENTINELCOMMANDER-EVIDENCE.md) et les réserves de qualification.

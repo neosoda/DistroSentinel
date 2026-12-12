@@ -8,8 +8,11 @@
     "typecheck": "tsc --noEmit",
     "validate:catalogue": "node --experimental-strip-types scripts/validate-catalogue.mjs",
     "test": "node --experimental-strip-types --test tests/*.test.mjs",
-    "check": "npm run typecheck && npm run validate:catalogue && npm test && npm run build",
-    "preview": "vite preview"
+    "check": "npm run typecheck && npm run validate:catalogue && npm test && npm run test:integration && npm run build && npm run validate:build",
+    "preview": "vite preview",
+    "test:integration": "node --experimental-strip-types --test tests/integration/*.test.mjs",
+    "test:e2e": "node scripts/ui-smoke.mjs",
+    "validate:build": "node scripts/validate-build.mjs"
   },
   "keywords": [],
   "author": "",

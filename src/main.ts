@@ -3,7 +3,7 @@ import { bindDecisionTools, syncCompareUI } from "./ui/decision";
 import { bindExportEvents } from "./utils/export";
 import { enrichData } from "./domain/enrichment";
 import { enrichedDistros } from "./data/rawDistros";
-import { renderGrid, showSkeleton, bindCatalogueView } from "./ui/render";
+import { renderGrid, bindCatalogueView } from "./ui/render";
 import { appStore } from "./store/state";
 import { bindMotion } from "./ui/motion";
 import "../style.css";
@@ -45,9 +45,6 @@ document.addEventListener("click", (e) => {
     }
 });
 
-// Initial Render
-showSkeleton(10);
-requestAnimationFrame(() => setTimeout(() => {
-    renderGrid(distrosObj);
-    syncCompareUI();
-}, 80));
+// The catalogue is bundled locally; no artificial loading delay.
+renderGrid(distrosObj);
+syncCompareUI();

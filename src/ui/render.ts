@@ -11,15 +11,6 @@ const countDiv = document.getElementById("resultCount") as HTMLElement;
 const titleDiv = document.getElementById("currentView") as HTMLElement;
 const activeFiltersDiv = document.getElementById("activeFilters") as HTMLElement;
 
-export function showSkeleton(n = 10) {
-  grid.innerHTML = "";
-  for (let i = 0; i < n; i++) {
-    const sk = document.createElement("div");
-    sk.className = "skeleton-card";
-    grid.appendChild(sk);
-  }
-}
-
 function labelView(): string {
   const state = appStore.State;
   if (state.mode === "pro") return "Vue PRO (infra / serveur / entreprise)";
