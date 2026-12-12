@@ -6,6 +6,8 @@ export interface RawDistro {
   audience: string;
   points: string;
   usage: string;
+  /** Explicitly known unmaintained historical entries; absence means not assessed. */
+  maintenanceStatus?: "discontinued" | "inactive";
   description?: string;
   forWho?: string;
   whyChoose?: string[];
@@ -25,6 +27,7 @@ export interface EnrichedDistro {
   audience: string;
   points: string;
   usage: string;
+  maintenanceStatus?: RawDistro["maintenanceStatus"];
   description: string;
   forWho: string;
   whyChoose: string[];

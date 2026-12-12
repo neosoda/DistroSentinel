@@ -206,6 +206,7 @@ export const enrichedDistros: RawDistro[] = [
   },
   {
     distro: "ArcoLinux",
+    maintenanceStatus: "discontinued",
     base: "Arch",
     audience: "Apprenant",
     points: "Projet arrêté (juillet 2025) — ex-distribution pédagogique Arch",
@@ -873,6 +874,7 @@ export const enrichedDistros: RawDistro[] = [
   },
   {
     distro: "HoloISO",
+    maintenanceStatus: "discontinued",
     base: "Arch",
     audience: "Gamer",
     points: "Projet arrêté (EOL) — ex-clone SteamOS pour PC",
@@ -2440,6 +2442,7 @@ export const enrichedDistros: RawDistro[] = [
   },
   {
     distro: "Clear Linux",
+    maintenanceStatus: "discontinued",
     base: "Indépendante",
     audience: "Avancé",
     points: "Projet arrêté par Intel (juillet 2025) — ex-distribution optimisée performance CPU",
@@ -2702,6 +2705,7 @@ export const enrichedDistros: RawDistro[] = [
   },
   {
     distro: "LXLE",
+    maintenanceStatus: "inactive",
     base: "Ubuntu",
     audience: "Débutant",
     points: "Projet inactif — orientée vieux PC (très léger), dernière version 2022",

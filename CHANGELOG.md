@@ -8,3 +8,14 @@
 - Extension du smoke navigateur aux téléchargements JSON/CSV et documentation de qualification.
 
 La présence ici ne signifie pas que le changement est déployé ou validé.
+
+### Second incrément (candidat)
+
+- Tests d'intégration sur les données réelles, export filtré, persistance des favoris et limite du comparateur.
+- Suppression du délai de chargement artificiel du catalogue local.
+- Budget de taille gzip (50 kB JS, 20 kB CSS), images de base verrouillées, mises à jour suivies et scan Trivy du runtime.
+- Matrice complète des critères du moteur SentinelCommander actuel; réserves explicites.
+
+- Correction des familles Debian/Arch/RPM et de certains dérivés; exclusion du conseiller des quatre entrées déjà signalées comme arrêtées/inactives. Conservation dans le catalogue historique et export de l'information.
+
+- Remédiation ciblée Alpine CVE-2026-140044 (busybox, busybox-binsh, ssl_client) après détection par Trivy.
