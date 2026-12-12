@@ -15,3 +15,5 @@ La présence ici ne signifie pas que le changement est déployé ou validé.
 - Suppression du délai de chargement artificiel du catalogue local.
 - Budget de taille gzip (50 kB JS, 20 kB CSS), images de base verrouillées, mises à jour suivies et scan Trivy du runtime.
 - Matrice complète des critères du moteur SentinelCommander actuel; réserves explicites.
+
+- Correction des familles Debian/Arch/RPM et de certains dérivés; exclusion du conseiller des quatre entrées déjà signalées comme arrêtées/inactives. Conservation dans le catalogue historique et export de l'information.

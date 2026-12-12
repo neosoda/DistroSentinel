@@ -26,8 +26,22 @@ test("real catalogue: AND/OR filters and stable alphabetical sorting", () => {
 test("real catalogue: recommendations are deterministic and use existing records", () => {
   const prefs = {experience:"Débutant",usage:"Bureau",priority:"stable"};
   const results = rankDistros(catalogue,prefs);
-  assert.equal(results.length,catalogue.length);
+  assert.equal(results.length,catalogue.filter(d=>!d.maintenanceStatus).length);
   assert.ok(results[0].score > 0 && results[0].reasons.length > 0);
-  assert.ok(results.every(r=>catalogue.includes(r.distro)));
+  assert.ok(results.every(r=>catalogue.includes(r.distro) && !r.distro.maintenanceStatus));
   assert.deepEqual(results,rankDistros(catalogue,prefs));
+});
+
+test("root distributions and descendants belong to the correct filter family", () => {
+  for (const [name,family] of [["Debian","Debian"],["Arch Linux","Arch"],["Fedora","RPM"],["openSUSE","RPM"],["openSUSE MicroOS","RPM"],["PCLinuxOS","RPM"],["BigLinux","Arch"]]) {
+    assert.equal(catalogue.find(d=>d.distro===name)?.family,family,name);
+    assert.ok(getFilteredAndSortedData(catalogue,state({family})).some(d=>d.distro===name));
+  }
+});
+test("known discontinued and inactive systems are discoverable but never recommended", () => {
+  const historical = ["ArcoLinux","HoloISO","Clear Linux","LXLE"];
+  for (const name of historical) assert.ok(catalogue.find(d=>d.distro===name)?.maintenanceStatus,name);
+  for (const experience of ["Débutant","Intermédiaire","Expert"]) for (const usage of ["Bureau","Gaming","Serveur","Sécurité","Léger","Création","Éducation"]) for (const priority of ["any","stable","current"]) {
+    assert.ok(rankDistros(catalogue,{experience,usage,priority}).every(r=>!historical.includes(r.distro.distro)));
+  }
 });

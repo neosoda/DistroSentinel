@@ -17,11 +17,15 @@ export function getFallbackColor(str: string): string {
   return colorMap[Math.abs(hash) % colorMap.length];
 }
 
-export function classifyFamily(base: string): Family {
+export function classifyFamily(base: string, name = ""): Family {
+  const root = name.trim().toLowerCase();
+  if (root === "debian") return "Debian";
+  if (root === "arch linux") return "Arch";
+  if (["fedora", "opensuse", "pclinuxos"].includes(root)) return "RPM";
   const b = String(base || "").toLowerCase();
   if (b.includes("debian") || b.includes("ubuntu") || b.includes("mint")) return "Debian";
-  if (b.includes("arch")) return "Arch";
-  if (b.includes("rhel") || b.includes("centos") || b.includes("fedora") || b.includes("mandriva") || b.includes("rpm")) return "RPM";
+  if (b.includes("arch") || b.includes("manjaro")) return "Arch";
+  if (b.includes("rhel") || b.includes("centos") || b.includes("fedora") || b.includes("mandriva") || b.includes("rpm") || b.includes("suse")) return "RPM";
   if (b.includes("bsd") || b.includes("solaris")) return "BSD";
   return "Indep";
 }
@@ -103,7 +107,7 @@ export function enrichData(rawData: RawDistro[]): EnrichedDistro[] {
   const unique = Array.from(byName.values());
 
   return unique.map(d => {
-    const family = classifyFamily(d.base);
+    const family = classifyFamily(d.base, d.distro);
     const level = classifyLevel(d.audience);
     const tags = inferTags(d);
     const distroStrengths = genStrengths(d, family, level, tags);

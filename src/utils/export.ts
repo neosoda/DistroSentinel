@@ -51,7 +51,7 @@ export function bindExportEvents(distros: EnrichedDistro[]) {
   if (btnCsv) {
       btnCsv.addEventListener("click", () => {
         const data = exportData(distros);
-        const headers = ["distro", "base", "audience", "usage", "family", "level", "tags", "points", "strengths", "weakness", "downloadLink", "distroSeaUrl", "logoUrl", "mode"];
+        const headers = ["distro", "base", "audience", "usage", "family", "level", "tags", "points", "strengths", "weakness", "downloadLink", "distroSeaUrl", "logoUrl", "mode", "maintenanceStatus"];
         const rows = data.map(d => {
           const cols = [
             d.distro, d.base, d.audience, d.usage, d.family, d.level,
@@ -62,7 +62,8 @@ export function bindExportEvents(distros: EnrichedDistro[]) {
             d.downloadLink,
             d.distroSeaUrl,
             d.logoUrl,
-            d.mode
+            d.mode,
+            d.maintenanceStatus ?? ""
           ].map(csvCell);
           return cols.join(",");
         });

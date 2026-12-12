@@ -56,3 +56,7 @@ Preuve commune : [CI main 48973923618](https://github.com/neosoda/DistroSentinel
 - [maturity/engine.ts](https://github.com/neosoda/SentinelCommander/blob/d0c51f7b9f7c9dfdac95070b231b433e7291d20d/src/lib/maturity/engine.ts) (cicd.pipeline_full) assimile CI verte + présence de workflow à pipeline complet; le workflow initial n'avait aucun audit bloquant, ni lint. Risque de faux positif. Examiner chaque gate.
 - [inventory.ts](https://github.com/neosoda/SentinelCommander/blob/d0c51f7b9f7c9dfdac95070b231b433e7291d20d/src/lib/qualification/inventory.ts) détecte E2E à partir des noms de fichiers et scripts; l'ancien smoke Playwright était exécuté en CI sous scripts/ui-smoke.mjs. Un faux négatif est possible. Les scripts test:e2e et test:integration sont des commandes réelles, pas des marqueurs factices.
 - L'audit npm zéro vulnérabilité ne doit pas être confondu avec la synchronisation des 13 alertes GitHub ni la couverture de Code/Secret scanning.
+
+## Complément catalogue
+
+Voir [CATALOGUE-QUALITY.md](CATALOGUE-QUALITY.md) pour les corrections fonctionnelles et les sources consultées. Les preuves de fraîcheur exhaustive restent absentes.

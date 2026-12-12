@@ -17,7 +17,8 @@ function normalized(text: string): string {
   return text.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLocaleLowerCase("fr");
 }
 export function rankDistros(distros: EnrichedDistro[], prefs: AdvisorPreferences): Recommendation[] {
-  return distros.map(distro => {
+  // Keep historical entries in the catalogue, never suggest known unmaintained systems.
+  return distros.filter(distro => !distro.maintenanceStatus).map(distro => {
     const reasons: string[] = [];
     let score = 0;
     const level = distro.level === "Expert" ? 3 : distro.level === "Intermédiaire" ? 2 : 1;

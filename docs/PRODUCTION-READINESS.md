@@ -34,3 +34,7 @@ NO_GO conservé tant que les preuves manquantes ne sont pas obtenues. Ne pas dé
 ## Incrément 1 — fusion et preuves main
 
 PR #9 fusionnée au commit [fd86b90](https://github.com/neosoda/DistroSentinel/commit/fd86b90df7a6f97d8aa7215a33ec37658794a3af), CI [48973923618](https://github.com/neosoda/DistroSentinel/actions/runs/48973923618) intégralement verte, audit npm zéro vulnérabilité, 14 tests, smoke et conteneur validés. Ce résultat ne prouve ni le statut des alertes GitHub ni le déploiement de ce SHA. Voir [matrice détaillée des 42 critères](SENTINELCOMMANDER-EVIDENCE.md) et les réserves de qualification.
+
+## Qualité du catalogue
+
+Deux anomalies fonctionnelles constatées et corrigées dans le candidat : familles des distributions fondatrices et dérivées, inclusion de systèmes déjà décrits comme arrêtés/inactifs dans le classement. Voir [CATALOGUE-QUALITY.md](CATALOGUE-QUALITY.md). L'actualisation des 102 fiches reste non vérifiée.

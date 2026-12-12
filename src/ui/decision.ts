@@ -76,7 +76,7 @@ function showRecommendations(form: HTMLFormElement): void {
       <p class="recommend-why">${r.reasons.map(escapeHtml).join(" · ")}</p>
       <p class="recommend-caveat"><strong>À considérer :</strong> ${text(r.distro.limitations.join("; ") || r.distro.weakness)}</p>
       <button type="button" class="btn btn-compare" data-compare="${escapeHtml(r.distro.distro)}" aria-pressed="false">Comparer</button>
-    </article>`).join("")}</div><p class="tool-disclaimer">Suggestions indicatives basées sur les informations existantes, sans IA. Les tags sont inférés automatiquement et doivent être confirmés auprès des distributions.</p>`;
+    </article>`).join("")}</div><p class="tool-disclaimer">Suggestions indicatives basées sur les informations existantes, sans IA. Les projets déjà identifiés comme arrêtés ou inactifs sont exclus des suggestions. Les tags et la maintenance des autres projets restent à confirmer auprès des distributions.</p>`;
   syncCompareUI();
 }
 export function bindDecisionTools(distros: EnrichedDistro[]): void {
