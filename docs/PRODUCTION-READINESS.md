@@ -9,7 +9,7 @@ Base observée: [59475af](https://github.com/neosoda/DistroSentinel/commit/59475
 | Architecture documentée | Proposé | docs/ARCHITECTURE.md, README |
 | Frontières | Partiel | composants identifiés; revue complète restante |
 | Spécifications | Proposé | specs/SPECIFICATIONS.md |
-| Dépendances | Proposé | package-lock; Vite/PostCSS/nanoid repris de #2; audit et liste réelle des alertes requis |
+| Dépendances | Proposé | package-lock; premier audit [48973593263](https://github.com/neosoda/DistroSentinel/actions/runs/48973593263) : 3 high; régénération npm [48973670528](https://github.com/neosoda/DistroSentinel/actions/runs/48973670528) : 0 vulnérabilité annoncée, arrêt intentionnel avant validation; recontrôler le SHA final et les alertes GitHub |
 | CI | Vérifié sur base uniquement | run 45435606951; vérifier le candidat |
 | Tests fonctionnels | Partiel | smoke et tests existants; exports et CSV ajoutés à vérifier |
 | Healthcheck | Proposé | Dockerfile et nginx.conf, test CI; Coolify à contrôler |
@@ -20,9 +20,13 @@ Base observée: [59475af](https://github.com/neosoda/DistroSentinel/commit/59475
 | Performances / accessibilité | Partiel | smoke responsive/clavier; mesures à effectuer |
 | DEV01 | Non qualifié | workflow actuel ubuntu-latest; ne pas basculer sans preuve d'isolation/compatibilité |
 
+## Mesures initiales (CI du 24/11/2026)
+
+102 entrées, 0 erreur structurelle, 1 lien HTTP (Tiny Core Linux); 12 tests unitaires réussis; bundle JS 114,48 kB (31,05 kB gzip), CSS 40,60 kB (9,24 kB gzip). Source: run 45435606951. Mesurer à nouveau sur le candidat; ces mesures ne sont pas un test de fraîcheur du catalogue.
+
 ## Backlog restant
 
 P0: obtenir les 13 avis et le rapport intégral; valider audit et CI du candidat, puis confirmer SHA déployé, logs et sonde Coolify. P0: relever les risques réels restants et ne fusionner qu'après gates verts.
-P1: vérifier fraîcheur du catalogue sur les sources officielles, tests des filtres/exports et persistance, comparaison limite, accessibilité et performance, audit secrets et image, procédure de rollback testée, verrouillage Playwright. P2: nettoyer branches/code mort après revue et qualifier DEV01 si utile.
+P1: vérifier fraîcheur du catalogue sur les sources officielles, tests des filtres/exports et persistance, comparaison limite, accessibilité et performance, audit secrets et image, procédure de rollback testée, validation de la version Playwright verrouillée. P2: nettoyer branches/code mort après revue et qualifier DEV01 si utile.
 
 NO_GO conservé tant que les preuves manquantes ne sont pas obtenues. Ne pas déclarer une alerte résolue sur la seule présence d'une mise à jour.
