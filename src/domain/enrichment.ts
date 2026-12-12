@@ -33,7 +33,12 @@ export function classifyFamily(base: string, name = ""): Family {
   return "Indep";
 }
 
-export function classifyLevel(audience: string): Level {
+export function classifyLevel(audience: string, declared = ""): Level {
+  // Prefer the curated difficulty, rather than confusing audience with required skills.
+  const difficulty = declared.trim().toLocaleLowerCase("fr");
+  if (difficulty === "débutant") return "Débutant";
+  if (difficulty === "intermédiaire") return "Intermédiaire";
+  if (difficulty === "avancé" || difficulty === "expert") return "Expert";
   const a = String(audience || "").toLowerCase();
   if (a.includes("expert") || a.includes("avancé") || a.includes("puriste") || a.includes("minimaliste")) return "Expert";
   if (a.includes("débutant") || a.includes("grand public") || a.includes("éducation") || a.includes("tous") || a.includes("enfant")) return "Débutant";
@@ -101,7 +106,7 @@ ${useCases.map(x => `- ${x}`).join("\n")}
 - **Gestionnaire de paquets** : ${d.technical?.packageManager || "Non renseigné"}
 - **Publication** : ${d.technical?.releaseModel || "Non renseigné"}
 - **Difficulté déclarée** : ${d.technical?.difficulty || "Non renseigné"}
-- **Difficulté estimée** : ${level} (heuristique, à vérifier)`;
+- **Difficulté normalisée** : ${level} (déclarée ou heuristique, à vérifier)`;
 }
 
 export function enrichData(rawData: RawDistro[]): EnrichedDistro[] {
@@ -111,7 +116,7 @@ export function enrichData(rawData: RawDistro[]): EnrichedDistro[] {
 
   return unique.map(d => {
     const family = classifyFamily(d.base, d.distro);
-    const level = classifyLevel(d.audience);
+    const level = classifyLevel(d.audience, d.technical?.difficulty);
     const tags = inferTags(d);
     const distroStrengths = genStrengths(d, family, level, tags);
     const distroWeakness = genWeakness(d, family, level, tags);

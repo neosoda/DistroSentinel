@@ -20,3 +20,5 @@ Les extensions de tests du second lot doivent être validées sur son SHA, indé
 - DS-02 : recherche multi-termes, nom exact prioritaire, pas de rapprochement de lettres éparses (quality.test, integration).
 - DS-03 : fiche complète depuis liste et cartes, maintenance visible (ui-smoke).
 - DS-06 : usage correspondant obligatoire, aucun niveau Expert proposé à un débutant, exclusion outils et entrées historiques (recommend.test, integration).
+
+- DS-02/DS-06 : priorité au niveau de difficulté déclaré lorsque reconnu; tests d’intégration sur les systèmes avancés, les filtres et le conseiller.

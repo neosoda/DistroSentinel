@@ -52,3 +52,7 @@ Backlog actualisé : tests d'intégration, persistance, exports, limite de compa
 ## Incrément 3 — périmètre applicatif
 
 CI de main après PR #10 : [48975165486](https://github.com/neosoda/DistroSentinel/actions/runs/48975165486), succès. Le candidat suivant se concentre sur recherche, conseiller, affichage des fiches, clavier et revue ciblée du catalogue. Voir changelog, tests et PR pour la validation; ne pas assimiler cette revue à une qualification exhaustive.
+
+## Incrément 4 — données et liens
+
+PR #15 fusionnée : [48975923443](https://github.com/neosoda/DistroSentinel/actions/runs/48975923443), 16 tests unitaires, 7 tests intégration, Playwright et Docker/Trivy réussis, budgets JS 32 001/50 000 et CSS 9 315/20 000 octets gzip, npm audit zéro. Audit des 102 liens : 90 réponses 2xx, 12 non confirmées. Corrections ciblées proposées dans le lot suivant (sources et limites : CATALOGUE-QUALITY.md).
