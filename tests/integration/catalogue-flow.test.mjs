@@ -56,3 +56,13 @@ test("historical entries and tools do not claim a live trial", () => {
   for (const name of ["ArcoLinux","HoloISO","Clear Linux","LXLE","ThinLinc","Buildroot"]) assert.equal(catalogue.find(d=>d.distro===name).distroSeaUrl,"");
   assert.equal(catalogue.find(d=>d.distro==="Ubuntu").distroSeaUrl,"https://distrosea.com/select/ubuntu/");
 });
+
+test("curated difficulty is preferred to audience; advanced systems are not recommended to beginners", () => {
+  for (const name of ["Haiku","ReactOS","AlmaLinux","Ubuntu Server"]) assert.equal(catalogue.find(d=>d.distro===name).level,"Expert",name);
+  assert.equal(catalogue.find(d=>d.distro==="BunsenLabs").level,"Débutant");
+  assert.ok(rankDistros(catalogue,{experience:"Débutant",usage:"Serveur",priority:"stable"}).every(r=>r.distro.level!=="Expert"));
+});
+test("OpenWrt and LMDE reflect verified package management and download destinations", () => {
+  assert.match(catalogue.find(d=>d.distro==="OpenWrt").technical.packageManager,/apk.*25\.12/);
+  assert.equal(catalogue.find(d=>d.distro==="Linux Mint Debian Edition").downloadLink,"https://www.linuxmint.com/download_lmde.php");
+});

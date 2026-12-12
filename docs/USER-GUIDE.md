@@ -9,3 +9,5 @@
 - Les liens de téléchargement et DistroSea sont externes: vérifier la destination, les versions et les informations sur les sites officiels.
 
 Depuis une carte ou la liste, ouvrir la fiche complète pour afficher les cas d’usage, le public, les limites et les caractéristiques techniques. Les projets historiques portent un statut explicite et un lien d’archives; les autres statuts ne sont pas certifiés. Le conseiller ne propose que des usages correspondants; une absence de résultat est possible.
+
+Le niveau affiché reprend la difficulté renseignée dans le catalogue (Avancé et Expert regroupés), à défaut une estimation basée sur le public cible.

@@ -84,7 +84,7 @@ export const enrichedDistros: RawDistro[] = [
     technical: {
       base: "Indépendante",
       packageManager: "apk",
-      releaseModel: "stable semestrielle (2 ans de support) + branche edge rolling",
+      releaseModel: "stable : main généralement 2 ans, community jusqu’à la stable suivante ; edge rolling",
       difficulty: "Avancé"
     }
   },
@@ -501,12 +501,12 @@ export const enrichedDistros: RawDistro[] = [
     audience: "Tous",
     points: "Très stable, universelle",
     usage: "Serveur/Desktop",
-    description: "Debian est une distribution indépendante. Elle sert surtout pour serveur/desktop.",
+    description: "Debian GNU/Linux est une distribution communautaire indépendante pour serveurs et postes de travail. Le cycle stable prévoit généralement trois ans de support complet puis deux ans de LTS.",
     forWho: "Pour tous qui veulent très stable, universelle.",
     whyChoose: [
       "Stabilité solide prouvée",
       "Dépôts de logiciels immenses",
-      "Support matériel exceptionnel"
+      "Prise en charge de plusieurs architectures"
     ],
     limitations: [
       "Versions logicielles parfois anciennes",
@@ -736,12 +736,12 @@ export const enrichedDistros: RawDistro[] = [
     description: "Fedora est une distribution indépendante. Elle sert surtout pour développement.",
     forWho: "Pour avancé qui veulent technologies récentes.",
     whyChoose: [
-      "Toute première à sortir les nouveautés",
+      "Intégration régulière de technologies amont",
       "Stabilité surprenante pour du 'bleeding-edge'",
       "Excellente intégration de GNOME"
     ],
     limitations: [
-      "Cycle de vie court (9 mois)",
+      "Support d’environ 13 mois par version ; mises à niveau régulières",
       "Gestion des codecs par défaut restrictive"
     ],
     useCases: [
@@ -752,7 +752,7 @@ export const enrichedDistros: RawDistro[] = [
     technical: {
       base: "Indépendante",
       packageManager: "dnf",
-      releaseModel: "release régulière",
+      releaseModel: "versions régulières, environ tous les 6 mois",
       difficulty: "Avancé"
     }
   },
@@ -879,7 +879,7 @@ export const enrichedDistros: RawDistro[] = [
     audience: "Gamer",
     points: "Projet arrêté (EOL) — ex-clone SteamOS pour PC",
     usage: "Console PC",
-    description: "HoloISO était une reconstruction de SteamOS 3 basée sur Arch pour PC classiques. Le projet original a été déclaré en fin de vie et ses dépôts archivés (holoiso-eol) ; Bazzite est l'alternative maintenue la plus courante.",
+    description: "HoloISO était une reconstruction de SteamOS 3 basée sur Arch pour PC classiques. Le projet original a été déclaré en fin de vie et ses dépôts archivés (holoiso-eol) ; D'autres dépôts et reprises HoloISO existent ; cette fiche décrit uniquement le projet historique archivé.",
     forWho: "Pour gamer qui veulent clone steamos.",
     whyChoose: [
       "Interface SteamOS console native",
@@ -887,7 +887,7 @@ export const enrichedDistros: RawDistro[] = [
       "Base Arch très moderne"
     ],
     limitations: [
-      "Projet en fin de vie : dépôts archivés, plus de mises à jour",
+      "Cette branche historique est archivée ; la maintenance des reprises doit être vérifiée séparément",
       "Alternatives maintenues : Bazzite ou SteamOS officiel"
     ],
     useCases: [
@@ -1054,7 +1054,7 @@ export const enrichedDistros: RawDistro[] = [
     audience: "Débutant",
     points: "Mint sans Ubuntu",
     usage: "Desktop stable",
-    description: "Linux Mint Debian Edition est basée sur Debian. Elle sert surtout pour desktop stable.",
+    description: "LMDE reprend le bureau et les outils Linux Mint sur une base Debian, sans Ubuntu. LMDE 7 (Gigi) utilise Debian 13 Trixie.",
     forWho: "Pour débutant qui veulent mint sans ubuntu.",
     whyChoose: [
       "Indépendance vis-à-vis de Canonical",
@@ -1063,7 +1063,7 @@ export const enrichedDistros: RawDistro[] = [
     ],
     limitations: [
       "Drivers un peu moins variés qu'Ubuntu",
-      "Installation de PPAs moins directe"
+      "Les PPA Ubuntu ne sont pas destinés à Debian"
     ],
     useCases: [
       "Station desktop robuste",
@@ -1073,7 +1073,7 @@ export const enrichedDistros: RawDistro[] = [
     technical: {
       base: "Debian",
       packageManager: "apt",
-      releaseModel: "stable / LTS",
+      releaseModel: "versions fondées sur Debian stable",
       difficulty: "Débutant"
     }
   },
@@ -2011,7 +2011,7 @@ export const enrichedDistros: RawDistro[] = [
     audience: "Tous",
     points: "Distribution généraliste",
     usage: "Tous usages",
-    description: "Ubuntu est basée sur Debian. Elle sert surtout pour tous usages.",
+    description: "Ubuntu est une distribution généraliste issue de Debian. Canonical publie des versions intermédiaires tous les six mois et des LTS tous les deux ans.",
     forWho: "Pour tous qui veulent distribution généraliste.",
     whyChoose: [
       "Compatibilité matérielle gigantesque",
@@ -2019,7 +2019,7 @@ export const enrichedDistros: RawDistro[] = [
       "Documentation disponible partout"
     ],
     limitations: [
-      "Utilisation forcée du format Snap",
+      "Certains logiciels sont distribués par défaut sous forme de Snap",
       "Système parfois jugé trop commercial"
     ],
     useCases: [
@@ -2030,7 +2030,7 @@ export const enrichedDistros: RawDistro[] = [
     technical: {
       base: "Debian",
       packageManager: "apt",
-      releaseModel: "stable / LTS",
+      releaseModel: "LTS (2 ans entre versions) / intermédiaires semestrielles",
       difficulty: "Débutant"
     }
   },
@@ -2563,12 +2563,12 @@ export const enrichedDistros: RawDistro[] = [
     audience: "Expert",
     points: "Linux embarqué pour routeurs/switch/AP, réseau",
     usage: "Embarqué",
-    description: "OpenWrt est une distribution indépendante. Elle sert surtout pour embarqué.",
+    description: "OpenWrt est un système Linux pour équipements réseau. Depuis la branche 25.12, apk remplace opkg pour la gestion des paquets.",
     forWho: "Pour expert qui veulent linux embarqué pour routeurs/switch/ap, réseau.",
     whyChoose: [
       "Fonctions réseaux pros sur routeurs",
-      "Système de paquets Opkg modulaire",
-      "Consommation mémoire insignifiante"
+      "Paquets modulaires via apk depuis OpenWrt 25.12",
+      "Images adaptées aux ressources de chaque équipement"
     ],
     limitations: [
       "Installation risquée ('bricking')",
@@ -2581,7 +2581,7 @@ export const enrichedDistros: RawDistro[] = [
     ],
     technical: {
       base: "Indépendante",
-      packageManager: "opkg",
+      packageManager: "apk (25.12 et suivantes) / opkg (versions antérieures)",
       releaseModel: "spécialisé embarqué",
       difficulty: "Expert"
     }
@@ -2654,12 +2654,12 @@ export const enrichedDistros: RawDistro[] = [
     forWho: "Pour pro qui veulent édition serveur officielle (cloud/infra).",
     whyChoose: [
       "Support Cloud Public exceptionnel",
-      "Cycle de vie LTS de 5 à 10 ans",
+      "LTS : 5 ans de maintenance standard, extensions possibles avec Ubuntu Pro",
       "Large choix de tutoriels en ligne"
     ],
     limitations: [
       "Un peu plus lourde que Debian Nu",
-      "Installation forcée des Snaps"
+      "Certains composants peuvent utiliser le format Snap"
     ],
     useCases: [
       "Serveur Web en production",
@@ -2669,7 +2669,7 @@ export const enrichedDistros: RawDistro[] = [
     technical: {
       base: "Debian",
       packageManager: "apt",
-      releaseModel: "stable / LTS",
+      releaseModel: "LTS et versions intermédiaires semestrielles",
       difficulty: "Avancé"
     }
   },
