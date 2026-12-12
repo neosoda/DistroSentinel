@@ -38,3 +38,7 @@ PR #9 fusionnée au commit [fd86b90](https://github.com/neosoda/DistroSentinel/c
 ## Qualité du catalogue
 
 Deux anomalies fonctionnelles constatées et corrigées dans le candidat : familles des distributions fondatrices et dérivées, inclusion de systèmes déjà décrits comme arrêtés/inactifs dans le classement. Voir [CATALOGUE-QUALITY.md](CATALOGUE-QUALITY.md). L'actualisation des 102 fiches reste non vérifiée.
+
+## Scan runtime
+
+Premier scan [48974479058](https://github.com/neosoda/DistroSentinel/actions/runs/48974479058) : 3 occurrences HIGH, 0 CRITICAL, toutes pour CVE-2026-140044 dans le runtime Alpine. Correctif ciblé proposé; scan bloquant conservé. Ne pas déclarer la sécurité image validée avant résultat.

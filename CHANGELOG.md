@@ -17,3 +17,5 @@ La présence ici ne signifie pas que le changement est déployé ou validé.
 - Matrice complète des critères du moteur SentinelCommander actuel; réserves explicites.
 
 - Correction des familles Debian/Arch/RPM et de certains dérivés; exclusion du conseiller des quatre entrées déjà signalées comme arrêtées/inactives. Conservation dans le catalogue historique et export de l'information.
+
+- Remédiation ciblée Alpine CVE-2026-140044 (busybox, busybox-binsh, ssl_client) après détection par Trivy.

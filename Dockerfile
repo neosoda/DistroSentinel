@@ -8,6 +8,8 @@ RUN npm run check
 
 # Stage 2: Production
 FROM nginx:stable-alpine@sha256:f0727776f9401cbf050049551a438f4a5343b007220b14c9432af54a0bb9a849
+# Patch Alpine runtime CVE-2026-140044; keep minimum fixed versions until upstream digest includes the fix.
+RUN apk add --no-cache --upgrade 'busybox>=1.37.0-r32' 'busybox-binsh>=1.37.0-r32' 'ssl_client>=1.37.0-r32'
 # Configuration Nginx optimisée
 COPY nginx.conf /etc/nginx/conf.d/default.conf
 # Copie des fichiers buildés depuis le stage précédent
