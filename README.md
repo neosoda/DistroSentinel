@@ -47,7 +47,7 @@ Chaque fiche met en perspective les **points forts**, les **limites**, les **usa
 | 🖥️ | **Vues spécialisées** | Passez d'un catalogue général à une sélection orientée **IT Pro** ou **Éducation**. |
 | ⭐ | **Favoris persistants** | Marquez vos distributions et retrouvez-les au prochain passage, dans le même navigateur. |
 | ⚖️ | **Forces et compromis** | Consultez les avantages, limites et publics ciblés de chaque système. |
-| 🚀 | **Essai et téléchargement** | Accédez aux pages de téléchargement et à une recherche sur **DistroSea**, dans un nouvel onglet. |
+| 🚀 | **Essai et téléchargement** | Accédez aux pages de téléchargement et à le catalogue ou une page vérifiée de **DistroSea**, dans un nouvel onglet. |
 | 📤 | **Export JSON / CSV** | Exportez le catalogue complet ou seulement les résultats filtrés. |
 | 🌗 | **Thèmes clair et sombre** | Choisissez une interface confortable ; votre préférence reste mémorisée. |
 
@@ -118,6 +118,7 @@ Ouvrez ensuite l'adresse indiquée dans le terminal (généralement **http://loc
 ```bash
 npm run build      # Génère la version de production dans dist/
 npm run preview    # Prévisualise le build localement
+npm run audit:links # Vérifie les réponses HTTP des ressources externes (informatif)
 ```
 
 > Le catalogue et ses filtres fonctionnent côté navigateur : aucun serveur applicatif ni base de données ne sont nécessaires pour consulter les fiches.
@@ -230,7 +231,7 @@ Vous connaissez une distribution absente ou souhaitez corriger une fiche ?
 **À privilégier :** descriptions factuelles, avantages et limites équilibrés, liens vers le projet officiel et informations techniques vérifiables.
 
 > [!NOTE]
-> Les boutons **Essayer** redirigent vers une recherche sur [DistroSea](https://distrosea.com/) : l'accès à une session dépend du catalogue et de la disponibilité de ce service tiers. Les liens de téléchargement pointent vers les ressources renseignées pour chaque fiche ; vérifiez toujours leur destination avant d'installer un système.
+> Les boutons **Essayer** ouvrent une page vérifiée de DistroSea; **Voir DistroSea** ouvre son catalogue général. L'accès à une session dépend de la disponibilité de ce service tiers. Les liens de téléchargement pointent vers les ressources renseignées pour chaque fiche ; vérifiez toujours leur destination avant d'installer un système.
 
 ---
 

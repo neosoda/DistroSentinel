@@ -7,3 +7,5 @@
 - Utiliser les favoris et le thème; ils sont mémorisés dans le même navigateur si le stockage est autorisé.
 - Choisir le périmètre filtré ou complet, puis télécharger JSON ou CSV. Les cellules CSV potentiellement interprétées comme formules sont neutralisées; le JSON conserve les valeurs.
 - Les liens de téléchargement et DistroSea sont externes: vérifier la destination, les versions et les informations sur les sites officiels.
+
+Depuis une carte ou la liste, ouvrir la fiche complète pour afficher les cas d’usage, le public, les limites et les caractéristiques techniques. Les projets historiques portent un statut explicite et un lien d’archives; les autres statuts ne sont pas certifiés. Le conseiller ne propose que des usages correspondants; une absence de résultat est possible.

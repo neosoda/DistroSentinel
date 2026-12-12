@@ -23,6 +23,9 @@ jobs:
       - run: npm run check
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
+      - name: Catalogue link audit (informational, PR only)
+        if: github.event_name == 'pull_request'
+        run: npm run audit:links
       - name: Build and verify production container
         run: |
           docker build -t distrosentinel:ci .
@@ -52,5 +55,7 @@ jobs:
         if: always()
         with:
           name: ui-screenshots
-          path: ui-screenshots/
+          path: |
+            ui-screenshots/
+            catalogue-link-audit.json
           if-no-files-found: ignore

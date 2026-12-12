@@ -5,14 +5,14 @@ export const enrichedDistros: RawDistro[] = [
     distro: "ThinLinc",
     base: "Multi-distribution",
     audience: "Pro",
-    points: "Accès distant Linux sécurisé, jusqu’à 10 utilisateurs gratuits",
+    points: "Bureau distant Linux : 3 connexions simultanées sans licence, 10 avec licence communautaire",
     usage: "VDI/Bureaux distants",
     description: "ThinLinc est une solution de bureau à distance (Cendio) qui s'installe sur un serveur Linux existant (RHEL et dérivés, Ubuntu, Debian, SUSE). Elle sert surtout pour vdi/bureaux distants.",
     forWho: "Pour pro qui veulent accès distant linux sécurisé, jusqu’à 10 utilisateurs gratuits.",
     whyChoose: [
       "Excellente réactivité graphique",
       "Sécurité native renforcée",
-      "Gratuit pour les petites structures"
+      "Licence communautaire gratuite jusqu’à 10 connexions simultanées, sans support officiel"
     ],
     limitations: [
       "Logiciel propriétaire",
@@ -34,10 +34,10 @@ export const enrichedDistros: RawDistro[] = [
     distro: "AlmaLinux",
     base: "RHEL",
     audience: "Pro",
-    points: "Clone RHEL communautaire, très stable",
+    points: "Distribution communautaire compatible ABI avec RHEL",
     usage: "Serveurs",
     description: "AlmaLinux est basée sur RHEL. Elle sert surtout pour serveurs.",
-    forWho: "Pour pro qui veulent clone rhel communautaire, très stable.",
+    forWho: "Pour les administrateurs recherchant une distribution communautaire compatible ABI RHEL.",
     whyChoose: [
       "Compatibilité RHEL fiable",
       "Gouvernance communautaire transparente",
@@ -1231,7 +1231,7 @@ export const enrichedDistros: RawDistro[] = [
     description: "NixOS est une distribution indépendante. Elle sert surtout pour infra reproductible.",
     forWho: "Pour expert qui veulent configuration déclarative.",
     whyChoose: [
-      "Possibilité de rollback garanti",
+      "Retour à une génération système conservée",
       "Configuration système centralisée",
       "Isolation des dépendances fiable"
     ],
@@ -1242,7 +1242,7 @@ export const enrichedDistros: RawDistro[] = [
     useCases: [
       "Développement en cloud natif",
       "Infrastructures reproductibles",
-      "Système de bureau inaltérable"
+      "Poste de travail à configuration déclarative"
     ],
     technical: {
       base: "Indépendante",
@@ -1286,7 +1286,7 @@ export const enrichedDistros: RawDistro[] = [
     audience: "Expert",
     points: "ZFS avancé",
     usage: "Stockage",
-    description: "OpenIndiana est basée sur Solaris. Elle sert surtout pour stockage.",
+    description: "OpenIndiana est un système Unix fondé sur illumos, dérivé d’OpenSolaris. Il vise les postes de travail et les serveurs.",
     forWho: "Pour expert qui veulent zfs avancé.",
     whyChoose: [
       "Fonctions ZFS les plus matures",
@@ -2537,7 +2537,7 @@ export const enrichedDistros: RawDistro[] = [
     description: "Endless OS Core est basée sur Debian. Elle sert surtout pour immutable.",
     forWho: "Pour grand public qui veulent immutable + hors-ligne (pédago / découverte).",
     whyChoose: [
-      "Impossible de casser le système",
+      "Racine en lecture seule gérée avec OSTree",
       "Interface visuelle soignée",
       "Usage simplifié au maximum"
     ],
