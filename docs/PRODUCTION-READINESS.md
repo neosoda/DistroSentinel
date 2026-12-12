@@ -42,3 +42,9 @@ Deux anomalies fonctionnelles constatées et corrigées dans le candidat : famil
 ## Scan runtime
 
 Premier scan [48974479058](https://github.com/neosoda/DistroSentinel/actions/runs/48974479058) : 3 occurrences HIGH, 0 CRITICAL, toutes pour CVE-2026-140044 dans le runtime Alpine. Correctif ciblé proposé; scan bloquant conservé. Ne pas déclarer la sécurité image validée avant résultat.
+
+## Incrément 2 — preuves vérifiées
+
+[CI candidat 48974773374](https://github.com/neosoda/DistroSentinel/actions/runs/48974773374), commit `fb0568b` : CI complète réussie, 14/14 tests unitaires et 5/5 intégration; smoke Playwright réussi, 102 entrées et aucune erreur structurelle (1 avertissement HTTP maintenu), budgets gzip JS 31 015/50 000 et CSS 9 190/20 000 octets. Conteneur construit et sain. CVE-2026-140044 corrigée par mise à jour des trois paquets busybox, busybox-binsh et ssl_client vers 1.37.0-r32, scan Trivy runtime 0 HIGH/CRITICAL sans exception. Audit npm 0. La preuve concerne le candidat et non un déploiement Coolify observé.
+
+Backlog actualisé : tests d'intégration, persistance, exports, limite de comparaison, budget bundle, scan image et correction CVE validés. Restent notamment accès aux alertes GitHub, rapport initial complet, secrets/historique, protection de branche, lint dédié, audit accessibilité et fraîcheur des 102 fiches, mesures de production et rollback réel. NO_GO pour qualification production complète.

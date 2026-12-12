@@ -2,7 +2,7 @@
 
 Référentiel : [criteria.ts](https://github.com/neosoda/SentinelCommander/blob/d0c51f7b9f7c9dfdac95070b231b433e7291d20d/src/lib/maturity/criteria.ts), 42 identifiants récupérés du code réel SentinelCommander au commit `d0c51f7`. Évaluation indépendante du rapport initial déclaré (27,41 %, 42,11 %, AT_RISK, NO_GO). Export intégral du 12 décembre inaccessible : impossible de garantir que toutes les évaluations historiques et pondérations du projet correspondent à cette version. Il ne s'agit pas d'une réécriture du score moteur.
 
-Preuve commune : [CI main 48973923618](https://github.com/neosoda/DistroSentinel/actions/runs/48973923618), commit [fd86b90](https://github.com/neosoda/DistroSentinel/commit/fd86b90df7a6f97d8aa7215a33ec37658794a3af). Les fichiers cités sont ceux du dépôt et les tests proposés ne valent pas exécution. Statuts: VALIDATED = preuve disponible dans le périmètre indiqué; PARTIAL = preuves incomplètes; UNVERIFIED = absence de preuve; NOT_IMPLEMENTED = contrôle absent; NOT_APPLICABLE = justification liée à l'architecture réelle, sous réserve de configuration externe. Verdict opérationnel: NO_GO pour qualification production complète, non pour indisponibilité affirmée.
+Preuve commune : [CI main 48973923618](https://github.com/neosoda/DistroSentinel/actions/runs/48973923618), commit [fd86b90](https://github.com/neosoda/DistroSentinel/commit/fd86b90df7a6f97d8aa7215a33ec37658794a3af). Preuve complémentaire du second lot : [CI candidat 48974773374](https://github.com/neosoda/DistroSentinel/actions/runs/48974773374), commit `fb0568b` (14 tests unitaires, 5 intégration, Playwright, build et healthcheck Docker, audit npm 0 et Trivy runtime 0 HIGH/CRITICAL). Les fichiers cités sont ceux du dépôt; les preuves portent sur les SHA indiqués. Statuts: VALIDATED = preuve disponible dans le périmètre indiqué; PARTIAL = preuves incomplètes; UNVERIFIED = absence de preuve; NOT_IMPLEMENTED = contrôle absent; NOT_APPLICABLE = justification liée à l'architecture réelle, sous réserve de configuration externe. Verdict opérationnel: NO_GO pour qualification production complète, non pour indisponibilité affirmée.
 
 | Critère exact | Statut | Preuve et limite | Date |
 |---|---|---|---|
@@ -10,7 +10,7 @@ Preuve commune : [CI main 48973923618](https://github.com/neosoda/DistroSentinel
 | `spec_coverage.requirements_traced` | VALIDATED | specs/SPECIFICATIONS.md : traçabilité code/tests; couverture d'exécution partielle signalée. | 2026-12-12 |
 | `spec_coverage.doc_impl_consistency` | PARTIAL | README, guides, architecture et code des parcours essentiels; revue exhaustive et Coolify manquants. | 2026-12-12 |
 | `features.core_working` | VALIDATED | CI main : catalogue, recherche, favoris, comparaison, conseiller, exports, thèmes. | 2026-12-12 |
-| `features.no_mocked_essentials` | PARTIAL | src/main.ts, domain, data : fonctions locales effectives; catalogue et liens tiers non vérifiés intégralement; délai cosmétique retiré dans le candidat. | 2026-12-12 |
+| `features.no_mocked_essentials` | PARTIAL | src/main.ts, domain, data : fonctions locales effectives; catalogue et liens tiers non vérifiés intégralement; délai cosmétique retiré et smoke candidat réussi. | 2026-12-12 |
 | `features.acceptance_met` | PARTIAL | specs/SPECIFICATIONS.md et CI main; données, accessibilité et exploitation à compléter. | 2026-12-12 |
 | `code_quality.lint_clean` | NOT_IMPLEMENTED | tsconfig strict/noUnused et typecheck passent; aucun lint dédié. | 2026-12-12 |
 | `code_quality.no_critical_dead_code` | PARTIAL | tsconfig noUnusedLocals/noUnusedParameters; audit branches et enrich.py non terminé. | 2026-12-12 |
@@ -21,8 +21,8 @@ Preuve commune : [CI main 48973923618](https://github.com/neosoda/DistroSentinel
 | `maintainability.deps_fresh` | VALIDATED | package-lock : Vite 8.4.2, PostCSS 8.5.35, nanoid 3.3.20, source-map-js 1.3.0, Playwright 1.66.0; audit 0. Fraîcheur absolue non garantie. | 2026-12-12 |
 | `tests.ci_green` | VALIDATED | CI main 48973923618 réussie sur fd86b90. | 2026-12-12 |
 | `tests.unit` | VALIDATED | CI main : 14 tests réussis. | 2026-12-12 |
-| `tests.integration` | PARTIAL | Tests enrichissement/filtres existants; suite dédiée proposée dans tests/integration, validation candidat requise. | 2026-12-12 |
-| `tests.e2e` | VALIDATED | CI main scripts/ui-smoke.mjs, exports compris; extension dans le candidat. | 2026-12-12 |
+| `tests.integration` | VALIDATED | 5/5 tests réels dans tests/integration, CI 48974773374; filtres, familles et exclusion des projets arrêtés du conseiller. | 2026-12-12 |
+| `tests.e2e` | VALIDATED | CI 48974773374, scripts/ui-smoke.mjs : exports, persistance, comparaison limitée, responsive, conseiller. | 2026-12-12 |
 | `security.no_critical_open_alerts` | UNVERIFIED | 13 alertes déclarées; détails et scanners GitHub non accessibles. | 2026-12-12 |
 | `security.deps_not_vulnerable` | VALIDATED | npm ci et audit sur main : 0 vulnérabilité npm; limite au lock et aux avis npm. Image et alertes GitHub séparées. | 2026-12-12 |
 | `security.secrets_handled` | UNVERIFIED | Aucun secret runtime nécessaire; secret scanning/historique Git et paramètres Coolify non accessibles. | 2026-12-12 |
@@ -30,15 +30,15 @@ Preuve commune : [CI main 48973923618](https://github.com/neosoda/DistroSentinel
 | `ux.responsive` | VALIDATED | Smoke main 1440, 768, 390 px, débordements cartes/liste. | 2026-12-12 |
 | `ux.accessible` | PARTIAL | Clavier, Escape, reduced motion, ARIA testés; contraste, lecteurs d'écran et WCAG complets non prouvés. | 2026-12-12 |
 | `ux.states_handled` | PARTIAL | Smoke recherche vide/aucun résultat et ressources externes bloquées; erreurs complètes non testées. | 2026-12-12 |
-| `performance.acceptable` | PARTIAL | CI précédente : JS 31,07 kB gzip, CSS 9,24 kB gzip; budget candidat, métriques navigateur/prod à mesurer. | 2026-12-12 |
+| `performance.acceptable` | PARTIAL | CI 48974773374 : JS 31 015 / 50 000 octets gzip, CSS 9 190 / 20 000; budgets bloquants verts. Métriques navigateur/prod à mesurer. | 2026-12-12 |
 | `performance.observability` | PARTIAL | Logs Nginx et healthcheck éprouvé en CI; métriques/alertes et logs Coolify non vérifiés. | 2026-12-12 |
 | `documentation.readme` | VALIDATED | README actualisé, commandes et liens docs. | 2026-12-12 |
 | `documentation.changelog` | VALIDATED | CHANGELOG créé, historique chantier; pas de reconstruction fictive. | 2026-12-12 |
 | `documentation.user_admin_docs` | VALIDATED | docs/USER-GUIDE.md, DEPLOYMENT.md, SECURITY.md. | 2026-12-12 |
-| `cicd.pipeline_full` | PARTIAL | CI main : typecheck, tests, build, audit, navigateur, conteneur; lint dédié absent. | 2026-12-12 |
-| `cicd.security_scan` | VALIDATED | npm audit bloquant sur main; scanner image candidat non validé. | 2026-12-12 |
+| `cicd.pipeline_full` | PARTIAL | CI 48974773374 : typecheck, unitaires, intégration, build, budgets, audit npm, navigateur, conteneur et Trivy; lint dédié absent. | 2026-12-12 |
+| `cicd.security_scan` | VALIDATED | CI 48974773374 : audit npm 0 et scan Trivy du runtime 0 HIGH/CRITICAL, bloquants; secret scan et SAST distincts non vérifiés. | 2026-12-12 |
 | `cicd.self_hosted_runners` | NOT_APPLICABLE | Dépôt public, build léger, runner GitHub hébergé fonctionnel; DEV01 non nécessaire/non qualifié. | 2026-12-12 |
-| `deployment.reproducible` | PARTIAL | Docker multi-stage, lock npm et conteneur testés; digests proposés, Coolify non vérifié. | 2026-12-12 |
+| `deployment.reproducible` | PARTIAL | Docker multi-stage, lock npm et conteneur testés; digests épinglés, correctif APK minimum vérifié, CI 48974773374; dépôt APK évolutif et Coolify non vérifié. | 2026-12-12 |
 | `deployment.prod_observed` | UNVERIFIED | Coolify running:unknown déclaré; requête externe non concluante; SHA/état/logs production manquants. | 2026-12-12 |
 | `deployment.rollback` | PARTIAL | Procédure docs/DEPLOYMENT.md; aucun rollback Coolify exécuté. | 2026-12-12 |
 | `backup_restore.tested` | NOT_APPLICABLE | Aucune base ni volume dans Dockerfile. Vérifier volumes/proxy réellement configurés; paramètres d'exploitation sauvegardables. | 2026-12-12 |
