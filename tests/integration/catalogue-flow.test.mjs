@@ -26,7 +26,8 @@ test("real catalogue: AND/OR filters and stable alphabetical sorting", () => {
 test("real catalogue: recommendations are deterministic and use existing records", () => {
   const prefs = {experience:"Débutant",usage:"Bureau",priority:"stable"};
   const results = rankDistros(catalogue,prefs);
-  assert.equal(results.length,catalogue.filter(d=>!d.maintenanceStatus).length);
+  assert.ok(results.length > 0 && results.length < catalogue.length);
+  assert.ok(results.every(r=>r.reasons.some(reason=>reason.startsWith('Usage')) && r.distro.level !== 'Expert'));
   assert.ok(results[0].score > 0 && results[0].reasons.length > 0);
   assert.ok(results.every(r=>catalogue.includes(r.distro) && !r.distro.maintenanceStatus));
   assert.deepEqual(results,rankDistros(catalogue,prefs));
@@ -44,4 +45,14 @@ test("known discontinued and inactive systems are discoverable but never recomme
   for (const experience of ["Débutant","Intermédiaire","Expert"]) for (const usage of ["Bureau","Gaming","Serveur","Sécurité","Léger","Création","Éducation"]) for (const priority of ["any","stable","current"]) {
     assert.ok(rankDistros(catalogue,{experience,usage,priority}).every(r=>!historical.includes(r.distro.distro)));
   }
+});
+
+test("search prioritizes exact names and supports multiple terms", () => {
+  assert.equal(getFilteredAndSortedData(catalogue,state({search:"ubuntu",sort:"relevance"}))[0].distro,"Ubuntu");
+  assert.ok(getFilteredAndSortedData(catalogue,state({search:"linux mint"})).some(d=>d.distro==="Linux Mint"));
+  assert.equal(catalogue.find(d=>d.distro==="OpenIndiana").family,"Indep");
+});
+test("historical entries and tools do not claim a live trial", () => {
+  for (const name of ["ArcoLinux","HoloISO","Clear Linux","LXLE","ThinLinc","Buildroot"]) assert.equal(catalogue.find(d=>d.distro===name).distroSeaUrl,"");
+  assert.equal(catalogue.find(d=>d.distro==="Ubuntu").distroSeaUrl,"https://distrosea.com/select/ubuntu/");
 });

@@ -52,7 +52,7 @@ function changePage(delta: number) {
 function listRow(d: EnrichedDistro, favorite: boolean) {
   const name = escapeHtml(d.distro);
   return `<tr>
-    <td><button class="distro-name" data-detail="${name}" type="button"><span class="list-logo"><img src="${escapeHtml(d.logoUrl)}" alt="" loading="lazy"><span aria-hidden="true">${escapeHtml(d.initials)}</span></span><span><strong>${name}</strong><small>${escapeHtml(d.base)}</small></span></button></td>
+    <td><button class="distro-name" data-detail="${name}" type="button"><span class="list-logo"><img src="${escapeHtml(d.logoUrl)}" alt="" loading="lazy"><span aria-hidden="true">${escapeHtml(d.initials)}</span></span><span><strong>${name}</strong><small>${escapeHtml(d.base)}${d.maintenanceStatus ? " · " + (d.maintenanceStatus === "discontinued" ? "Projet arrêté" : "Projet inactif") : ""}</small></span></button></td>
     <td><span class="badge family">${escapeHtml(d.family)}</span></td>
     <td><span class="level-chip">${escapeHtml(d.level)}</span></td>
     <td class="usage-cell">${escapeHtml(d.usage)}</td>
@@ -68,14 +68,18 @@ export function bindCatalogueView() {
     const target = event.target;
     if (!(target instanceof Element)) return;
     const button = target.closest<HTMLButtonElement>("[data-detail]");
-    if (!button) return;
+    if (!button || button.closest("dialog")) return;
     const distro = cached.find(d => d.distro === button.dataset.detail);
     if (!distro) return;
     const dialog = document.getElementById("detailDialog") as HTMLDialogElement;
     document.getElementById("detailTitle")!.textContent = distro.distro;
-    document.getElementById("detailContent")!.replaceChildren(createCardDOM(distro, appStore.State.favorites.has(distro.distro)));
+    document.getElementById("detailContent")!.replaceChildren(createCardDOM(distro, appStore.State.favorites.has(distro.distro), true));
     syncCompareUI();
     dialog.showModal();
+    dialog.addEventListener("close", () => {
+      const replacement = Array.from(grid.querySelectorAll<HTMLButtonElement>("[data-detail]")).find(b => b.dataset.detail === distro.distro);
+      (button.isConnected ? button : replacement || document.getElementById("searchInput"))?.focus({ preventScroll: true });
+    }, { once: true });
   });
 }
 export function renderGrid(distrosObj: EnrichedDistro[]) {
@@ -119,7 +123,7 @@ export function renderGrid(distrosObj: EnrichedDistro[]) {
       const active = state.favorites.has(button.dataset.fav || "");
       button.classList.toggle("active",active);
       button.setAttribute("aria-pressed",String(active));
-      button.setAttribute("aria-label",active ? "Retirer des favoris" : "Ajouter aux favoris");
+      button.setAttribute("aria-label",(active ? "Retirer des favoris" : "Ajouter aux favoris") + " : " + button.dataset.fav);
       button.innerHTML = '<svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>';
     });
   }

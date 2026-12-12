@@ -19,3 +19,9 @@ La présence ici ne signifie pas que le changement est déployé ou validé.
 - Correction des familles Debian/Arch/RPM et de certains dérivés; exclusion du conseiller des quatre entrées déjà signalées comme arrêtées/inactives. Conservation dans le catalogue historique et export de l'information.
 
 - Remédiation ciblée Alpine CVE-2026-140044 (busybox, busybox-binsh, ssl_client) après détection par Trivy.
+
+### Troisième incrément
+
+- Recherche par termes avec priorité au nom exact, tolérance limitée aux fautes; conseiller limité aux usages correspondants et niveau débutant compatible.
+- Fiche complète accessible depuis les cartes et listes, maintenance visible, archives distinguées, liens DistroSea directs vérifiés pour six distributions.
+- Corrections documentaires sourcées ThinLinc, AlmaLinux, OpenIndiana, NixOS et Endless OS; tests de non-régression.

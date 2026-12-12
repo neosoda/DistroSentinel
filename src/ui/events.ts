@@ -132,8 +132,10 @@ export function bindAllEvents() {
       if(nextTheme === "light") document.body.classList.add("light");
       else document.body.classList.remove("light");
       appStore.setTheme(nextTheme);
+      themeToggle.setAttribute("aria-pressed", String(nextTheme === "dark"));
     });
     
+    themeToggle.setAttribute("aria-pressed", String(appStore.getTheme() === "dark"));
     // Init theme
     if(appStore.getTheme() === "light") {
         document.body.classList.add("light");

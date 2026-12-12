@@ -775,3 +775,8 @@ body{color-scheme:dark}body.light{color-scheme:light}
 body:not(.light) .card,body:not(.light) .card-footer,body:not(.light) .search-input,body:not(.light) .select,body:not(.light) .toggle input:not(:checked),body:not(.light) .filter-btn:not(.active),body:not(.light) .btn-try{background-color:var(--bg-surface);color:var(--text-main)}
 body:not(.light) .filter-btn:not(.active){color:var(--text-muted)}
 @media(prefers-reduced-motion:reduce){.card,.search-input,.select,.toggle input,.filter-btn,.btn,.icon-btn,.fav-btn{transition-duration:.01ms}}
+
+.full-fiche{padding:0 16px 16px;line-height:1.55;overflow-wrap:anywhere;color:var(--text-main)}
+.full-fiche h3{font-size:.95rem;margin:1rem 0 .4rem}.full-fiche p,.full-fiche li,.full-fiche dl{font-size:.86rem;color:var(--text-muted)}
+.full-fiche ul{padding-inline-start:1.25rem}.full-fiche dl{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:.45rem .8rem}.full-fiche dt{font-weight:700}.full-fiche dd{margin:0}
+.maintenance-badge{border:1px solid currentColor;font-weight:700}.compare-scroll:focus-visible,.catalogue-scroll:focus-visible{outline:2px solid var(--accent);outline-offset:2px}

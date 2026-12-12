@@ -16,3 +16,7 @@ Périmètre observé dans le dépôt au 12/12/2026. Aucune exigence métier nouv
 | DS-10 | Build reproductible depuis le lock, service statique et sonde Docker | Dockerfile, nginx, quality.yml | recette CI conteneur, scan image et budget bundle; Coolify/rollback à vérifier |
 
 Les extensions de tests du second lot doivent être validées sur son SHA, indépendamment de la CI verte du premier lot.
+
+- DS-02 : recherche multi-termes, nom exact prioritaire, pas de rapprochement de lettres éparses (quality.test, integration).
+- DS-03 : fiche complète depuis liste et cartes, maintenance visible (ui-smoke).
+- DS-06 : usage correspondant obligatoire, aucun niveau Expert proposé à un débutant, exclusion outils et entrées historiques (recommend.test, integration).

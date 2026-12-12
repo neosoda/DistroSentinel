@@ -1,7 +1,7 @@
 import { EnrichedDistro } from "../../types";
 import { escapeHtml } from "../../utils/helpers";
 
-export function createCardHTML(d: EnrichedDistro, isFav: boolean): string {
+export function createCardHTML(d: EnrichedDistro, isFav: boolean, detailed = false): string {
     const strong = (d.strengths || []).slice(0, 3).map(s => `<li>${escapeHtml(s)}</li>`).join("");
     const tagBadges = (d.tags || []).slice(0, 7).map(t => `<span class="badge">${escapeHtml(t)}</span>`).join("");
 
@@ -19,11 +19,12 @@ export function createCardHTML(d: EnrichedDistro, isFav: boolean): string {
             <span class="badge family">${escapeHtml(d.family)}</span>
             <span class="badge">${escapeHtml(d.level)}</span>
             <span class="badge">${escapeHtml(d.base)}</span>
+            ${d.maintenanceStatus ? `<span class="badge maintenance-badge">${d.maintenanceStatus === "discontinued" ? "Projet arrêté" : "Projet inactif"}</span>` : ""}
           </div>
         </div>
 
         <button class="fav-btn ${isFav ? "active" : ""}" type="button" data-fav="${escapeHtml(d.distro)}"
-          aria-label="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"}" aria-pressed="${isFav}" title="Favori">
+          aria-label="${isFav ? "Retirer des favoris" : "Ajouter aux favoris"} : ${escapeHtml(d.distro)}" aria-pressed="${isFav}" title="Favori">
           <svg class="ui-icon icon-star" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-star"></use></svg>
         </button>
       </div>
@@ -55,16 +56,18 @@ export function createCardHTML(d: EnrichedDistro, isFav: boolean): string {
         </div>
       </div>
 
+      ${detailed ? detailSections(d) : ""}
       <div class="card-footer">
         ${d.downloadLink ? `<a href="${escapeHtml(d.downloadLink)}" target="_blank" rel="noopener noreferrer" class="btn btn-download"
           title="Consulter la page de téléchargement ou les ressources du projet">
-          <svg class="ui-icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-download"></use></svg> Télécharger / site
+          <svg class="ui-icon icon-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-download"></use></svg> ${d.maintenanceStatus ? "Archives / projet" : "Télécharger / site"}
         </a>` : `<span class="btn btn-download" aria-label="Lien de téléchargement non disponible">Lien indisponible</span>`}
 
-        <button class="btn btn-try" type="button" data-try="${escapeHtml(d.distroSeaUrl)}" data-name="${escapeHtml(d.distro)}"
-          title="Rechercher cette distribution sur DistroSea (nouvel onglet)">
-          <svg class="ui-icon icon-desktop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-desktop"></use></svg> Essayer
-        </button>
+        ${d.distroSeaUrl ? `<button class="btn btn-try" type="button" data-try="${escapeHtml(d.distroSeaUrl)}" data-name="${escapeHtml(d.distro)}"
+          title="Ouvrir DistroSea (nouvel onglet, disponibilité à confirmer)">
+          <svg class="ui-icon icon-desktop" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-desktop"></use></svg> ${d.distroSeaUrl.includes("/select/") ? "Essayer" : "Voir DistroSea"}
+        </button>` : ""}
+        ${!detailed ? `<button type="button" class="btn action-secondary" data-detail="${escapeHtml(d.distro)}">Fiche complète</button>` : ""}
         <button class="btn btn-compare" type="button" data-compare="${escapeHtml(d.distro)}" aria-pressed="false">
           <svg class="ui-icon icon-code-compare" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="#icon-code-compare"></use></svg> Comparer
         </button>
@@ -72,10 +75,24 @@ export function createCardHTML(d: EnrichedDistro, isFav: boolean): string {
     `;
 }
 
-export function createCardDOM(d: EnrichedDistro, isFav: boolean): HTMLElement {
+function detailSections(d: EnrichedDistro): string {
+  const value = (s: string) => escapeHtml(s.trim() || "Non renseigné");
+  const list = (items: string[]) => items.length ? "<ul>" + items.map(item => "<li>" + value(item) + "</li>").join("") + "</ul>" : "<p>Non renseigné</p>";
+  return `<section class="full-fiche" aria-label="Informations détaillées">
+    <h3>Présentation</h3><p>${value(d.description)}</p>
+    <h3>Pour qui ?</h3><p>${value(d.forWho)}</p>
+    <h3>Atouts</h3>${list(d.whyChoose)}
+    <h3>Limites</h3>${list(d.limitations)}
+    <h3>Cas d'usage</h3>${list(d.useCases)}
+    <h3>Informations techniques</h3>
+    <dl><dt>Base</dt><dd>${value(d.technical.base)}</dd><dt>Paquets</dt><dd>${value(d.technical.packageManager)}</dd><dt>Publication</dt><dd>${value(d.technical.releaseModel)}</dd><dt>Difficulté déclarée</dt><dd>${value(d.technical.difficulty)}</dd></dl>
+    <p class="tool-disclaimer">Informations du catalogue à confirmer auprès du projet officiel.</p>
+  </section>`;
+}
+export function createCardDOM(d: EnrichedDistro, isFav: boolean, detailed = false): HTMLElement {
   const card = document.createElement("article");
   card.className = "card";
-  card.innerHTML = createCardHTML(d, isFav);
+  card.innerHTML = createCardHTML(d, isFav, detailed);
   const logo = card.querySelector<HTMLImageElement>(".logo-img");
   logo?.addEventListener("error", () => {
     logo.style.display = "none";

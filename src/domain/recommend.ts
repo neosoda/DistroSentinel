@@ -18,7 +18,7 @@ function normalized(text: string): string {
 }
 export function rankDistros(distros: EnrichedDistro[], prefs: AdvisorPreferences): Recommendation[] {
   // Keep historical entries in the catalogue, never suggest known unmaintained systems.
-  return distros.filter(distro => !distro.maintenanceStatus).map(distro => {
+  return distros.filter(distro => !distro.maintenanceStatus && !["ThinLinc", "Buildroot"].includes(distro.distro)).flatMap(distro => {
     const reasons: string[] = [];
     let score = 0;
     const level = distro.level === "Expert" ? 3 : distro.level === "Intermédiaire" ? 2 : 1;
@@ -30,12 +30,16 @@ export function rankDistros(distros: EnrichedDistro[], prefs: AdvisorPreferences
       score -= (level - expertise) * 4;
     }
     const usage = normalized(prefs.usage);
-    if (distro.tags.some(tag => normalized(tag) === usage) || normalized(distro.usage).includes(usage)) {
+    const usageText = normalized([distro.usage, ...distro.useCases].join(" "));
+    if (prefs.experience === "Débutant" && level === 3) return [];
+    if (distro.tags.some(tag => normalized(tag) === usage) || usageText.includes(usage)) {
       score += 9;
       reasons.push("Usage indiqué dans le catalogue");
-    } else if (prefs.usage === "Bureau" && /bureau|desktop|quotidien|grand public/i.test(normalized(distro.usage + " " + distro.audience))) {
+    } else if (prefs.usage === "Bureau" && /bureau|desktop|quotidien|grand public|tous usages|usage general|bureautique/.test(normalized(usageText + " " + distro.audience))) {
       score += 7;
       reasons.push("Usage bureau ou grand public indiqué");
+    } else {
+      return [];
     }
     const release = normalized(distro.technical.releaseModel || "");
     if (prefs.priority === "stable" && /lts|stable|fixed|point release/.test(release)) {
@@ -46,6 +50,6 @@ export function rankDistros(distros: EnrichedDistro[], prefs: AdvisorPreferences
       score += 3;
       reasons.push("Cycle de publication continu");
     }
-    return { distro, score, reasons };
+    return [{ distro, score, reasons }];
   }).sort((a, b) => b.score - a.score || a.distro.distro.localeCompare(b.distro.distro));
 }
