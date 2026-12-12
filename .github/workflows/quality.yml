@@ -10,17 +10,35 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Audit production and build dependencies
+        run: npm audit --audit-level=high
       - run: npm run check
-      - run: npm install --no-save --package-lock=false playwright
       - run: npx playwright install --with-deps chromium
       - run: node scripts/ui-smoke.mjs
-      - uses: actions/upload-artifact@v4
+      - name: Build and verify production container
+        run: |
+          docker build -t distrosentinel:ci .
+          docker run -d --name distro-ci -p 127.0.0.1:3000:3000 distrosentinel:ci
+          trap 'docker logs distro-ci; docker rm -f distro-ci' EXIT
+          for i in $(seq 1 40); do
+            if [ "$(docker inspect --format='{{.State.Health.Status}}' distro-ci)" = healthy ]; then break; fi
+            sleep 2
+          done
+          test "$(docker inspect --format='{{.State.Health.Status}}' distro-ci)" = healthy
+          curl -fsS http://127.0.0.1:3000/healthz -o /tmp/distro-health.html
+          curl -fsS http://127.0.0.1:3000/ -o /tmp/distro-index.html
+          cmp /tmp/distro-health.html /tmp/distro-index.html
+          test "$(curl -sS -o /dev/null -w '%{http_code}' http://127.0.0.1:3000/assets/missing-ci.js)" = 404
+          curl -fsSI http://127.0.0.1:3000/ | grep -qi '^content-security-policy:'
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: always()
         with:
           name: ui-screenshots

@@ -1,0 +1,10 @@
+# Changelog
+
+## Non publié — qualification 2026-12-12
+
+- Mise à jour Vite 8.4.2, PostCSS 8.5.35, nanoid 3.3.20 et source-map-js 1.3.0 (lock généré par npm après constat de trois vulnérabilités hautes sur le premier candidat). Playwright 1.66.0 verrouillé; actions CI référencées par SHA.
+- Protection des cellules CSV contre les formules et échappement CR/LF.
+- Sonde Docker/Nginx, réponse 404 pour assets manquants, contrôle npm audit et recette conteneur dans la CI.
+- Extension du smoke navigateur aux téléchargements JSON/CSV et documentation de qualification.
+
+La présence ici ne signifie pas que le changement est déployé ou validé.

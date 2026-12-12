@@ -1,3 +1,4 @@
+import { csvCell } from "./csv.ts";
 import { appStore } from "../store/state";
 import { EnrichedDistro } from "../types";
 import { getFilteredAndSortedData } from "../domain/filter";
@@ -62,11 +63,7 @@ export function bindExportEvents(distros: EnrichedDistro[]) {
             d.distroSeaUrl,
             d.logoUrl,
             d.mode
-          ].map(v => {
-            const s = String(v ?? "");
-            if (/[",\n]/.test(s)) return `"${s.replace(/"/g, '""')}"`;
-            return s;
-          });
+          ].map(csvCell);
           return cols.join(",");
         });
         downloadBlob("distros.csv", [headers.join(","), ...rows].join("\n"), "text/csv");

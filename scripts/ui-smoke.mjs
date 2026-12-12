@@ -1,6 +1,6 @@
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
-import { mkdir } from 'node:fs/promises';
+import { mkdir, readFile } from 'node:fs/promises';
 import assert from 'node:assert/strict';
 
 const server = spawn(process.execPath, ['node_modules/vite/bin/vite.js', 'preview', '--host', '127.0.0.1', '--port', '4173', '--strictPort'], { stdio: 'inherit' });
@@ -37,6 +37,23 @@ try {
   const total = Number(await page.locator('#metricTotal').textContent());
   assert.ok(total > 12);
   assert.equal(await page.locator('.catalogue-table tbody tr').count(), 12);
+  await page.locator('#exportScope').selectOption('all');
+  const jsonDownload = page.waitForEvent('download');
+  await page.locator('#exportJson').click();
+  const jsonFile = await jsonDownload;
+  assert.equal(jsonFile.suggestedFilename(), 'distros.json');
+  const payload = JSON.parse(await readFile(await jsonFile.path(), 'utf8'));
+  assert.equal(payload.count, total);
+  assert.equal(payload.data.length, total);
+  assert.equal(payload.scope, 'all');
+  const csvDownload = page.waitForEvent('download');
+  await page.locator('#exportCsv').click();
+  const csvFile = await csvDownload;
+  assert.equal(csvFile.suggestedFilename(), 'distros.csv');
+  const csv = await readFile(await csvFile.path(), 'utf8');
+  assert.ok(csv.startsWith('distro,base,audience,'));
+  assert.ok(csv.length > total);
+  await page.locator('#exportScope').selectOption('filtered');
   await page.screenshot({ path: 'ui-screenshots/desktop-light.png', animations: 'disabled' });
   await page.locator('#nextPage').click();
   assert.match(await page.locator('#pageNumber').textContent(), /^2 \/ /);
